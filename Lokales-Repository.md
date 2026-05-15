@@ -30,4 +30,6 @@ Empfohlenes Setup in WSL:
       - Im Code auf den tatsächlich vorhandenen Index setzen (häufig `0`)
       - In WSL ist Webcam-Passthrough oft nicht standardmäßig verfügbar. Dafür muss unter Windows die Webcam freigegeben werden. Das kann man mit dem Tool `usbipd` machen. (Nach Installation des Tools ist ein Neustart erforderlich!) Zum einfacheren Freigeben nach der Installation kann im VS Code der WSL-Umgebung mit der Extension "thecreativedodo.usbip-connect" gearbeitet werden.
 
-
+3. **Öffnen eines Fensters**
+    - Fehler: Die Ausführung scheitert an einer veralteten QT-Installation
+    - Lösung: Installiere xcb neu mit `sudo apt install xcb`.
