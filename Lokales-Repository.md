@@ -33,3 +33,14 @@ Empfohlenes Setup in WSL:
 3. **Öffnen eines Fensters**
     - Fehler: Die Ausführung scheitert an einer veralteten QT-Installation
     - Lösung: Installiere xcb neu mit `sudo apt install xcb`.
+
+4. **Installation ROCm**
+    - Fehler:
+      - Beim Installieren von `torch/torchvision` über `pip` wurde eine große Wheel-Datei (ca. 6 GB) aus dem PyTorch-Index geladen.
+      - `pip` verwendet standardmäßig das temporäre Verzeichnis `/tmp`, das als `tmpfs` eingebunden ist und nur ~3,8 GB Platz hat.
+      - Dadurch schlägt der Download mit `OSError: [Errno 28] No space left on device` fehl, obwohl auf der Root-Partition ausreichend Speicher frei ist.
+    - Lösung: `pip` so starten, dass temporäre Dateien auf einem größeren Dateisystem landen:
+      ```bash
+      mkdir -p ~/pip-temp
+      TMPDIR=~/pip-temp pip3 install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/rocm7.2
+      ```
